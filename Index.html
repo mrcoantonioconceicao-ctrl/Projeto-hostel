@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hostel Tia Fá</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(to right, #e0f7fa, #fff);
+      color: #333;
+      scroll-behavior: smooth;
+    }
+
+    header {
+      background-color: #00695c;
+      color: white;
+      padding: 40px;
+      text-align: center;
+    }
+
+    section {
+      padding: 30px;
+      margin: 20px;
+      background-color: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    h2 {
+      color: #00695c;
+    }
+
+    input, select, button {
+      padding: 10px;
+      margin-top: 10px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      width: 100%;
+      max-width: 400px;
+    }
+
+    button {
+      background-color: #0077b5;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #005f8d;
+    }
+
+    img.preview {
+      max-width: 100%;
+      margin-top: 20px;
+      border-radius: 8px;
+    }
+
+    #boasvindas {
+      font-size: 24px;
+      font-weight: bold;
+      color: #00695c;
+      text-align: center;
+      margin: 40px 0;
+      height: 40px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🏡 Hostel Tia Fá</h1>
+    <p>Hospedagem acolhedora no coração de Blumenau</p>
+  </header>
+
+  <div id="boasvindas"></div>
+
+  <section id="sobre">
+    <h2>Sobre o Hostel</h2>
+    <p>O Hostel Tia Fá oferece uma experiência única para viajantes que buscam conforto, economia e conexão com a cultura de Blumenau. Com quartos compartilhados e privativos, áreas comuns vibrantes e atendimento acolhedor, somos o ponto de encontro ideal para explorar a cidade com estilo.</p>
+  </section>
+
+  <section id="galeria">
+    <h2>Galeria de Fotos</h2>
+    <p>Escolha imagens do hostel para exibir aqui:</p>
+    <input type="file" id="upload" accept="image/*" multiple>
+    <div id="preview"></div>
+  </section>
+
+  <section id="reservas">
+    <h2>Reservas</h2>
+    <label>Check-in:</label>
+    <input type="date" id="checkin">
+    <label>Check-out:</label>
+    <input type="date" id="checkout">
+    <label>Tipo de quarto:</label>
+    <select>
+      <option>Compartilhado</option>
+      <option>Privativo</option>
+      <option>Suíte</option>
+    </select>
+    <button onclick="alert('Reserva simulada!')">Reservar</button>
+  </section>
+
+  <section id="contato">
+    <h2>Contato</h2>
+    <p>Fale conosco pelo WhatsApp para dúvidas ou reservas:</p>
+    <a href="https://wa.me/5547992345371" target="_blank">
+      <button>Enviar mensagem</button>
+    </a>
+  </section>
+
+  <section id="documentacao">
+    <h2>Documentação Técnica</h2>
+    <p><strong>Frontend:</strong> HTML5, CSS3, JavaScript</p>
+    <p><strong>Funcionalidades:</strong> Galeria dinâmica, reservas simuladas, contato via WhatsApp</p>
+    <p><strong>Objetivo:</strong> Criar uma plataforma leve e funcional para captação de hóspedes</p>
+    <p><strong>Expansão futura:</strong> Integração com sistemas de pagamento, calendário real, painel administrativo</p>
+  </section>
+
+  <script>
+    // Boas-vindas com efeito de digitação
+    const texto = "👋 Bem-vindo ao Hostel Tia Fá!";
+    let i = 0;
+    const boasvindas = document.getElementById("boasvindas");
+
+    function digitar() {
+      if (i < texto.length) {
+        boasvindas.innerHTML += texto.charAt(i);
+        i++;
+        setTimeout(digitar, 80);
+      }
+    }
+    digitar();
+
+    // Galeria de imagens
+    const uploadInput = document.getElementById('upload');
+    const previewDiv = document.getElementById('preview');
+
+    uploadInput.addEventListener('change', function() {
+      previewDiv.innerHTML = '';
+      Array.from(this.files).forEach(file => {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          const img = document.createElement('img');
+          img.src = e.target.result;
+          img.className = "preview";
+          previewDiv.appendChild(img);
+        };
+        reader.readAsDataURL(file);
+      });
+    });
+  </script>
+
+</body>
+</html>
